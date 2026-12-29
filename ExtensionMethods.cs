@@ -7,6 +7,7 @@
 namespace Conglomo.DataPump;
 
 using System;
+using System.Globalization;
 using System.IO;
 using System.Text;
 
@@ -27,6 +28,17 @@ public static class ExtensionMethods
     {
         // Set up the string builder
         StringBuilder sb = new StringBuilder(field);
+
+        // Keep formula-like text literal in spreadsheets, but leave signed numbers numeric.
+        ReadOnlySpan<char> value = field.AsSpan().TrimStart();
+        if (!value.IsEmpty
+            && value[0] is '=' or '+' or '-' or '@' or '＝' or '＋' or '－' or '＠'
+            && sb[0] != '\t'
+            && !double.TryParse(value, NumberStyles.Float, CultureInfo.CurrentCulture, out _)
+            && !double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out _))
+        {
+            sb.Insert(0, '\t');
+        }
 
         // Fields with leading/trailing whitespace must be embedded in double quotes
         bool embedInQuotes =

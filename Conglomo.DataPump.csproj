@@ -20,6 +20,7 @@
     <DocumentationFile>bin\DataPump.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
     <None Remove="stylecop.json" />
   </ItemGroup>
   <ItemGroup>

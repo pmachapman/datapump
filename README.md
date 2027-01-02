@@ -25,6 +25,7 @@ This program can be used in batch files to automate data export from your databa
 * The SQL file should end in .sql
 * The SQL file should contain only one SELECT statement, and no other queries or commands
 * The output file should end in the correct file extension (.csv, .xls, .xlsx)
+* CSV fields that look like spreadsheet formulas are quoted and prefixed with a tab. The tab is part of the exported text. Signed numbers are left unchanged.
 * If the connection string contains a clear identifier to the datbase file type (i.e. .fdb, .gdb, .mdf), you may not need to specify the database type
 * Parameters can be entered in any order, so long as they are correctly formed
 * The error code 0 will be emitted on success, 1 on an error
